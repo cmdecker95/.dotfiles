@@ -93,18 +93,12 @@ alias pip='pip3'
 #-----------#
 command -v starship >/dev/null && eval "$(starship init zsh)"
 
-# Switch Ghostty theme + Starship palette: theme everforest|catppuccin|tokyonight|kanagawa
-# Reload Ghostty with cmd+shift+, to apply.
+# Switch Starship palette: theme everforest|catppuccin|tokyonight|kanagawa
 theme() {
-  local ghostty
   case "$1" in
-    everforest) ghostty="Everforest Dark Hard" ;;
-    catppuccin) ghostty="Catppuccin Mocha" ;;
-    tokyonight) ghostty="TokyoNight Night" ;;
-    kanagawa)   ghostty="Kanagawa Wave" ;;
+    everforest|catppuccin|tokyonight|kanagawa) ;;
     *) echo "usage: theme everforest|catppuccin|tokyonight|kanagawa" >&2; return 1 ;;
   esac
-  sed -i '' -E "s/^theme = .*/theme = $ghostty/" "$HOME/.dotfiles/config.ghostty"
   sed -i '' -E "s/^palette = .*/palette = \"$1\"/" "$HOME/.dotfiles/starship.toml"
 }
 

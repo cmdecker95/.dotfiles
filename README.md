@@ -67,4 +67,4 @@ git clone git@github.com:cmdecker95/.dotfiles.git ~/.dotfiles
 
 ## Colors
 
-Colors should be coordinated between the terminal (Ghostty in config.ghostty) and the prompt (Starship in starship.toml).
+Prompt colors come from the Starship palette in starship.toml; switch it with `theme everforest|catppuccin|tokyonight|kanagawa`.
