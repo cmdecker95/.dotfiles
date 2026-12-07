@@ -1,47 +1,13 @@
-# phosphor prompt on everforest dark hard
+# phosphor prompt on kanagawa
 "$schema" = "https://starship.rs/config-schema.json"
 
 add_newline = true
-# everforest | catppuccin | tokyonight | kanagawa
-palette = "catppuccin"
+palette = "kanagawa"
 continuation_prompt = "[ │](aqua) "
 
 format = """
 [╭─](bold aqua) $username$hostname$directory$git_branch$git_status$fill$jobs$python$bun$golang$rust$docker_context$cmd_duration$battery$time$status
 [╰─](bold aqua)$character"""
-
-[palettes.everforest]
-text = "#d3c6aa"
-red = "#e67e80"
-orange = "#e69875"
-yellow = "#dbbc7f"
-green = "#a7c080"
-aqua = "#83c092"
-blue = "#7fbbb3"
-purple = "#d699b6"
-muted = "#859289"
-
-[palettes.catppuccin]
-text = "#cdd6f4"
-red = "#f38ba8"
-orange = "#fab387"
-yellow = "#f9e2af"
-green = "#a6e3a1"
-aqua = "#94e2d5"
-blue = "#89b4fa"
-purple = "#cba6f7"
-muted = "#7f849c"
-
-[palettes.tokyonight]
-text = "#c0caf5"
-red = "#f7768e"
-orange = "#ff9e64"
-yellow = "#e0af68"
-green = "#9ece6a"
-aqua = "#73daca"
-blue = "#7aa2f7"
-purple = "#bb9af7"
-muted = "#737aa2"
 
 [palettes.kanagawa]
 text = "#dcd7ba"

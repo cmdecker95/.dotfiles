@@ -62,9 +62,3 @@ git clone git@github.com:cmdecker95/.dotfiles.git ~/.dotfiles
 ```sh
 ~/.dotfiles/dotfiles.sh
 ```
-
----
-
-## Colors
-
-Prompt colors come from the Starship palette in starship.toml; switch it with `theme everforest|catppuccin|tokyonight|kanagawa`.

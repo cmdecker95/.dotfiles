@@ -93,15 +93,6 @@ alias pip='pip3'
 #-----------#
 command -v starship >/dev/null && eval "$(starship init zsh)"
 
-# Switch Starship palette: theme everforest|catppuccin|tokyonight|kanagawa
-theme() {
-  case "$1" in
-    everforest|catppuccin|tokyonight|kanagawa) ;;
-    *) echo "usage: theme everforest|catppuccin|tokyonight|kanagawa" >&2; return 1 ;;
-  esac
-  sed -i '' -E "s/^palette = .*/palette = \"$1\"/" "$HOME/.dotfiles/starship.toml"
-}
-
 #------#
 # tmux #
 #------#
