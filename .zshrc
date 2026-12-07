@@ -127,11 +127,6 @@ ZSH_HIGHLIGHT_STYLES[path_prefix]=none
 # Binaries installed by Go (namely bootdev from Boot.dev)
 export PATH="$HOME/go/bin:$PATH"
 
-#-----------#
-# opencode #
-#-----------#
-alias oc='opencode'
-
 #---------#
 # private #
 #---------#
