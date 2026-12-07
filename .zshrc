@@ -94,7 +94,7 @@ alias pip='pip3'
 command -v starship >/dev/null && eval "$(starship init zsh)"
 
 # Switch Ghostty theme + Starship palette: theme everforest|catppuccin|tokyonight|kanagawa
-# Herdr follows Ghostty (theme = "terminal"). Reload Ghostty with cmd+shift+, to apply.
+# Reload Ghostty with cmd+shift+, to apply.
 theme() {
   local ghostty
   case "$1" in
