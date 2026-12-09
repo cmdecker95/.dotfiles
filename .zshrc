@@ -93,15 +93,6 @@ alias pip='pip3'
 #-----------#
 command -v starship >/dev/null && eval "$(starship init zsh)"
 
-#------#
-# tmux #
-#------#
-alias tm='tmux'
-alias tn='tmux new -s'
-alias ta='tmux a'
-alias tt='tmux a -t'
-alias tl='tmux ls'
-
 #--------#
 # zoxide #
 #--------#

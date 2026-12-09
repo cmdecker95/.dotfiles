@@ -1,5 +1,5 @@
 # Native equivalent of `brew shellenv zsh` for this Apple Silicon install.
-# Login shells (including tmux panes) should not launch Homebrew each time.
+# Login shells should not launch Homebrew each time.
 export HOMEBREW_PREFIX=/opt/homebrew
 export HOMEBREW_CELLAR="$HOMEBREW_PREFIX/Cellar"
 export HOMEBREW_REPOSITORY="$HOMEBREW_PREFIX"

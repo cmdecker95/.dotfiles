@@ -19,12 +19,6 @@ ln -sfn "$HOME/.dotfiles/config.ghostty" "$XDG_CONFIG_HOME/ghostty/config.ghostt
 ln -sfn "$HOME/.dotfiles/starship.toml" "$XDG_CONFIG_HOME/starship.toml"
 ln -sfn "$HOME/.dotfiles/.zprofile" "$HOME/.zprofile"
 ln -sfn "$HOME/.dotfiles/.zshrc" "$HOME/.zshrc"
-ln -sfn "$HOME/.dotfiles/.tmux.conf" "$HOME/.tmux.conf"
-
-# rice up tmux
-if [ ! -d "$HOME/.tmux/plugins/tpm" ]; then
-  git clone https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
-fi
 
 # rice up nvim
 if [ ! -d "$HOME/.config/nvim" ]; then
