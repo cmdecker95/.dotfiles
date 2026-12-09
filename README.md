@@ -5,6 +5,7 @@ My dotfiles include:
 - aliases
 - shell config
 - tmux config
+- Ghostty config (`config.ghostty`)
 - Brewfile
 
 ## Usage

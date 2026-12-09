@@ -28,6 +28,7 @@ brew "python"
 # Basic Apps
 cask "brave-browser"
 cask "docker-desktop"
+cask "ghostty"
 cask "raycast"
 cask "spotify"
 cask "vanilla"
