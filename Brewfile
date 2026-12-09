@@ -31,7 +31,6 @@ cask "docker-desktop"
 cask "ghostty"
 cask "raycast"
 cask "spotify"
-cask "vanilla"
 cask "1password"
 
 # Fonts
