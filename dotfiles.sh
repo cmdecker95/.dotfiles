@@ -8,6 +8,9 @@ fi
 eval "$(/opt/homebrew/bin/brew shellenv)"
 brew bundle --file "$HOME/.dotfiles/Brewfile"
 
+# Suppress macOS's "Last login" notice in new terminal sessions.
+touch "$HOME/.hushlogin"
+
 # plant configs on host
 ln -sfn "$HOME/.dotfiles/starship.toml" "$XDG_CONFIG_HOME/starship.toml"
 ln -sfn "$HOME/.dotfiles/.zprofile" "$HOME/.zprofile"
