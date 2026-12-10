@@ -5,6 +5,7 @@ My dotfiles include:
 - aliases
 - shell config
 - Ghostty config (`config.ghostty`)
+- Herdr config (`herdr.toml`, symlinked to `$XDG_CONFIG_HOME/herdr/config.toml`, defaulting to `~/.config/herdr/config.toml`)
 - Brewfile
 
 ## Usage
