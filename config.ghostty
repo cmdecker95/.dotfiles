@@ -1,11 +1,11 @@
 # hello <3
-# font-family = GeistMono Nerd Font
-font-family = Fira Code Nerd Font
+font-family = GeistMono Nerd Font
+# font-family = Fira Code Nerd Font
 # font-family = Hack Nerd Font
 # font-family = 0xproto Nerd Font
 # theme = Catppuccin Mocha
 # theme = TokyoNight Night
-theme = Kanagawa Wave
+theme = Kanagawa Dragon
 
 # Title bar
 # macos-titlebar-style = hidden
@@ -14,7 +14,8 @@ macos-titlebar-proxy-icon = hidden
 title=" "
 
 # Background
-background-opacity = 0.5
+background-opacity = 0.8
+background-opacity-cells = true
 background-blur = 20
 
 # Add a little padding
