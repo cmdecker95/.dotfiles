@@ -2,6 +2,21 @@
 # Run `herdr --default-config` to see all available options.
 onboarding = false
 
+[theme]
+name = "kanagawa"
+
+# Kanagawa Dragon
+[theme.custom]
+# Preserve Ghostty's background and transparency.
+panel_bg = "reset"
+sidebar_bg = "#181616"
+active_row_bg = "#282727"
+selection_bg = "#393836"
+text = "#c5c9c5"
+accent = "#8ba4b0"
+red = "#c4746e"
+green = "#8a9a7b"
+
 [keys]
 prefix = "ctrl+space"
 navigate_workspace_up = "k"
