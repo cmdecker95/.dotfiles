@@ -1,24 +1,24 @@
-# phosphor prompt on kanagawa
+# phosphor prompt on kanagawa dragon
 "$schema" = "https://starship.rs/config-schema.json"
 
 add_newline = true
-palette = "kanagawa"
+palette = "kanagawa_dragon"
 continuation_prompt = "[ │](aqua) "
 
 format = """
 [╭─](bold aqua) $username$hostname$directory$git_branch$git_status$fill$jobs$python$bun$golang$rust$docker_context$cmd_duration$battery$time$status
 [╰─](bold aqua)$character"""
 
-[palettes.kanagawa]
-text = "#dcd7ba"
-red = "#e46876"
-orange = "#ffa066"
-yellow = "#e6c384"
-green = "#98bb6c"
-aqua = "#7aa89f"
-blue = "#7e9cd8"
-purple = "#957fb8"
-muted = "#727169"
+[palettes.kanagawa_dragon]
+text = "#c5c9c5"
+red = "#c4746e"
+orange = "#b6927b"
+yellow = "#c4b28a"
+green = "#87a987"
+aqua = "#8ea4a2"
+blue = "#8ba4b0"
+purple = "#8992a7"
+muted = "#737c73"
 
 [character]
 success_symbol = "[ λ](bold green)"
@@ -63,7 +63,7 @@ ahead = " ⇡${count}"
 behind = " ⇣${count}"
 diverged = " ⇕⇡${ahead_count}⇣${behind_count}"
 untracked = "?"
-stashed = "≡"
+stashed = '\$'
 modified = "!"
 staged = "+"
 renamed = "»"
