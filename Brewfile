@@ -2,8 +2,6 @@
 
 # Shell
 brew "docker"
-brew "fd"
-brew "fzf"
 brew "gh"
 brew "git"
 brew "httpie"

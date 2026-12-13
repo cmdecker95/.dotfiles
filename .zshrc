@@ -35,11 +35,6 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 alias bd='bun dev -- --open'
 
 #-----#
-# fzf #
-#-----#
-command -v fzf >/dev/null && source <(fzf --zsh)
-
-#-----#
 # git #
 #-----#
 alias gam='git add . && git commit -m'
