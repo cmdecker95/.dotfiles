@@ -1,58 +1,42 @@
-#-----#
-# zsh #
-#-----#
-export XDG_CONFIG_HOME="$HOME/.config"
+# Shell
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+export EDITOR=nvim
+export VISUAL=nvim
+export PNPM_HOME="$HOME/Library/pnpm"
 
-# Deduplicate inherited paths and initialize cached completions once.
 typeset -U path fpath
+path=("$PNPM_HOME" "$HOME/go/bin" "$HOME/.local/bin" $path)
+export PATH
+
 autoload -Uz compinit
 compinit
 
-export EDITOR=nvim
-export VISUAL=nvim
-autoload -U edit-command-line
+autoload -Uz edit-command-line
 zle -N edit-command-line
 bindkey '^X^E' edit-command-line
 bindkey -M viins '^P' up-history
 bindkey -M viins '^N' down-history
 bindkey -M viins '^R' history-incremental-search-backward
 
-#--------------------------#
-# command-line utilities #
-#--------------------------#
+# Aliases
 alias ls='ls --color=auto'
 alias ll='ls -laF'
 alias mk='function _mk(){ mkdir "$1" && cd "$1"; };_mk'
 alias rmds='find ~ -name .DS_Store -delete'
-path=("$HOME/.local/bin" $path)
-export PATH
+alias python='python3'
+alias pip='pip3'
 
-#-----#
-# bun #
-#-----#
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
-alias bd='bun dev -- --open'
-
-#-----#
-# git #
-#-----#
 alias gam='git add . && git commit -m'
 alias gf='git fetch --prune --all'
 alias gg='lazygit'
 alias gl='git log --oneline -n 10'
 
-#------#
-# java #
-#------#
+# Java
 if [[ -z "$JAVA_HOME" || ! -x "$JAVA_HOME/bin/java" ]] && java_home=$(/usr/libexec/java_home 2>/dev/null); then
   export JAVA_HOME="$java_home"
 fi
 
-#-----#
-# nvm #
-#-----#
-# Load nvm on first use (or first Tab completion), rather than in every shell.
+# Lazy-load nvm; use Homebrew Node by default.
 export NVM_DIR="$HOME/.nvm"
 if [[ -s /opt/homebrew/opt/nvm/nvm.sh ]]; then
   nvm() {
@@ -61,60 +45,33 @@ if [[ -s /opt/homebrew/opt/nvm/nvm.sh ]]; then
     [[ ! -s /opt/homebrew/opt/nvm/etc/bash_completion.d/nvm ]] || source /opt/homebrew/opt/nvm/etc/bash_completion.d/nvm
     nvm "$@"
   }
+
   _nvm_lazy_completion() {
     nvm --version >/dev/null || return
     _bash_complete -o default -F __nvm "$@"
   }
+
   compdef _nvm_lazy_completion nvm
 fi
 
-#------#
-# pnpm #
-#------#
-export PNPM_HOME="$HOME/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
-
-#--------#
-# python #
-#--------#
-alias python='python3'
-alias pip='pip3'
-
-#-----------#
-# starship #
-#-----------#
+# Prompt and navigation
 command -v starship >/dev/null && eval "$(starship init zsh)"
 
-#--------#
-# zoxide #
-#--------#
-command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
-alias cd='z' # use zoxide instead of cd
-
-#---------------------------#
-# zsh-syntax-highlighting #
-#---------------------------#
-if command -v brew >/dev/null; then
-  src="${HOMEBREW_PREFIX:-$(brew --prefix)}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
-  [ -s "$src" ] && source "$src"
+if command -v zoxide >/dev/null; then
+  eval "$(zoxide init zsh)"
+  alias cd='z'
 fi
 
-# Disable underline
+# Private overrides
+local_sh="$HOME/.dotfiles/.local.sh"
+[[ ! -s "$local_sh" ]] || source "$local_sh"
+
+# Syntax highlighting must load last.
 (( ${+ZSH_HIGHLIGHT_STYLES} )) || typeset -A ZSH_HIGHLIGHT_STYLES
 ZSH_HIGHLIGHT_STYLES[path]=none
 ZSH_HIGHLIGHT_STYLES[path_prefix]=none
 
-#----#
-# go #
-#----#
-# Binaries installed by Go (namely bootdev from Boot.dev)
-export PATH="$HOME/go/bin:$PATH"
-
-#---------#
-# private #
-#---------#
-local_sh="$HOME/.dotfiles/.local.sh"
-[ -s "$local_sh" ] && source "$local_sh"
+if command -v brew >/dev/null; then
+  src="${HOMEBREW_PREFIX:-$(brew --prefix)}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+  [[ ! -s "$src" ]] || source "$src"
+fi
